@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos | GastroGlobe</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Personnalisé -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">GastroGlobe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="histoire.html">Histoire</a></li>
+                <li><a href="arts-de-la-table.html">Arts de la Table</a></li>
+                <li><a href="street-food.html">Street Food</a></li>
+                <li><a href="a-propos.html">À Propos</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar Mobile -->
+    <div class="overlay"></div>
+    <div class="sidebar">
+        <span class="close-btn"><i class="fas fa-times"></i></span>
+        <ul class="sidebar-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="histoire.html">Histoire</a></li>
+            <li><a href="arts-de-la-table.html">Arts de la Table</a></li>
+            <li><a href="street-food.html">Street Food</a></li>
+            <li><a href="a-propos.html">À Propos</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Content -->
+    <section class="container">
+        <div class="section-title fade-in">
+            <h2>À Propos du Projet</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;" class="fade-in">
+            <p><strong>GastroGlobe</strong> est un projet éducatif dédié à la préservation et à la diffusion de la culture gastronomique mondiale. Notre mission est de faire découvrir la richesse des traditions culinaires à travers l'histoire, les arts de la table et les contrastes de notre époque.</p>
+            <p style="margin-top: 1rem;">Ce site a été conçu avec passion pour illustrer la diversité qui nous unit autour d'une même table, peu importe notre origine.</p>
+        </div>
+
+        <div class="section-title fade-in" style="margin-top: 4rem;">
+            <h2>Sources & Crédits</h2>
+            <div class="underline"></div>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;" class="fade-in">
+            <ul style="list-style: circle; padding-left: 2rem;">
+                <li>Images : <a href="https://unsplash.com" target="_blank" style="color: var(--color-terracotta);">Unsplash</a> (Images gratuites et libres de droits).</li>
+                <li>Icônes : <a href="https://fontawesome.com" target="_blank" style="color: var(--color-terracotta);">Font Awesome</a>.</li>
+                <li>Polices : <a href="https://fonts.google.com" target="_blank" style="color: var(--color-terracotta);">Google Fonts</a> (Playfair Display & Lato).</li>
+                <li>Contenu : Inspiré des encyclopédies culinaires et d'histoire de la gastronomie.</li>
+            </ul>
+        </div>
+
+        <div class="section-title fade-in" style="margin-top: 4rem;">
+            <h2>Contactez-nous</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="contact-form fade-in">
+            <form action="#">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" placeholder="Votre nom..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Votre message</label>
+                    <textarea id="message" name="message" placeholder="Comment pouvons-nous vous aider ?"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2023 GastroGlobe - Projet Éducatif Culinaire</p>
+        </div>
+    </footer>
+
+    <!-- JS Personnalisé -->
+    <script src="js/main.js"></script>
+</body>
+</html>
