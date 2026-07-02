@@ -1,0 +1,63 @@
+/* MOBILE-FIRST (Default) */
+/* Already handled in style.css primarily */
+
+/* TABLET (768px and up) */
+@media screen and (min-width: 768px) {
+    .hamburger {
+        display: none;
+    }
+
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        background: none;
+        width: auto;
+        padding: 0;
+    }
+}
+
+/* MOBILE (Under 768px) */
+@media screen and (max-width: 767px) {
+    .hamburger {
+        display: block;
+    }
+
+    nav {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: var(--header-bg);
+        transition: left 0.3s ease;
+    }
+
+    nav.active {
+        left: 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 2rem;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        font-size: 1.2rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* DESKTOP (1024px and up) */
+@media screen and (min-width: 1024px) {
+    /* Specific desktop enhancements if needed */
+}

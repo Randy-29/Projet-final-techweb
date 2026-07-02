@@ -1,0 +1,31 @@
+:root {
+    /* Palette de couleurs */
+    --color-terracotta: #E07A5F;
+    --color-sauge: #81B29A;
+    --color-creme: #F4F1DE;
+    --color-marine: #3D405B;
+
+    /* Typographie */
+    --font-titles: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+
+    /* Thème clair (Défaut) */
+    --bg-color: var(--color-creme);
+    --text-color: var(--color-marine);
+    --card-bg: #FFFFFF;
+    --header-bg: var(--color-marine);
+    --header-text: var(--color-creme);
+    --footer-bg: var(--color-marine);
+    --footer-text: var(--color-creme);
+    --transition-speed: 0.3s;
+}
+
+[data-theme="dark"] {
+    --bg-color: var(--color-marine);
+    --text-color: var(--color-creme);
+    --card-bg: #4A4E69;
+    --header-bg: #2A2D43;
+    --header-text: var(--color-creme);
+    --footer-bg: #2A2D43;
+    --footer-text: var(--color-creme);
+}
