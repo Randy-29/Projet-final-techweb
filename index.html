@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroGlobe | Exploration Culinaire Mondiale</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Personnalisé -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">GastroGlobe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="histoire.html">Histoire</a></li>
+                <li><a href="arts-de-la-table.html">Arts de la Table</a></li>
+                <li><a href="street-food.html">Street Food</a></li>
+                <li><a href="a-propos.html">À Propos</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar Mobile -->
+    <div class="overlay"></div>
+    <div class="sidebar">
+        <span class="close-btn"><i class="fas fa-times"></i></span>
+        <ul class="sidebar-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="histoire.html">Histoire</a></li>
+            <li><a href="arts-de-la-table.html">Arts de la Table</a></li>
+            <li><a href="street-food.html">Street Food</a></li>
+            <li><a href="a-propos.html">À Propos</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop');">
+        <div class="hero-content fade-in">
+            <h1>Découvrez les Saveurs du Monde</h1>
+            <p>Un voyage éducatif à travers les cultures, les traditions et les délices gastronomiques de chaque continent.</p>
+            <a href="#continents" class="btn">Commencer l'exploration</a>
+        </div>
+    </section>
+
+    <!-- Continents Section -->
+    <section id="continents" class="container">
+        <div class="section-title fade-in">
+            <h2>Les Continents</h2>
+            <div class="underline"></div>
+            <p style="margin-top: 1rem;">Une mini-biographie culinaire de chaque coin du globe.</p>
+        </div>
+
+        <div class="grid-cards">
+            <!-- Afrique -->
+            <article class="card fade-in">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop" alt="Cuisine Africaine">
+                </div>
+                <div class="card-content">
+                    <h3>Afrique</h3>
+                    <p>Une symphonie d'épices, de céréales anciennes comme le fonio, et de plats mijotés riches. Des saveurs terreuses du Maghreb aux ragoûts épicés de l'Afrique de l'Ouest.</p>
+                </div>
+            </article>
+
+            <!-- Asie -->
+            <article class="card fade-in">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=2072&auto=format&fit=crop" alt="Cuisine Asiatique">
+                </div>
+                <div class="card-content">
+                    <h3>Asie</h3>
+                    <p>Entre équilibre et contraste : l'art de marier le sucré, le salé, l'acide et le pimenté. Du raffinement des sushis japonais à la complexité des currys indiens.</p>
+                </div>
+            </article>
+
+            <!-- Europe -->
+            <article class="card fade-in">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=2070&auto=format&fit=crop" alt="Cuisine Européenne">
+                </div>
+                <div class="card-content">
+                    <h3>Europe</h3>
+                    <p>Un héritage fondé sur la technique et le terroir. De la haute gastronomie française à la simplicité ensoleillée du régime méditerranéen.</p>
+                </div>
+            </article>
+
+            <!-- Amérique -->
+            <article class="card fade-in">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop" alt="Cuisine Américaine">
+                </div>
+                <div class="card-content">
+                    <h3>Amérique</h3>
+                    <p>Un véritable "melting pot" culinaire. Des saveurs fumées du BBQ texan aux explosions de couleurs et de piments de la cuisine mexicaine et péruvienne.</p>
+                </div>
+            </article>
+
+            <!-- Océanie -->
+            <article class="card fade-in">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1551326844-4df70f78d0e9?q=80&w=1926&auto=format&fit=crop" alt="Cuisine Océanienne">
+                </div>
+                <div class="card-content">
+                    <h3>Océanie</h3>
+                    <p>Une cuisine tournée vers l'océan et les produits frais. Influences indigènes et fusions modernes se rencontrent autour du barbecue et des fruits tropicaux.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2023 GastroGlobe - Projet Éducatif Culinaire</p>
+        </div>
+    </footer>
+
+    <!-- JS Personnalisé -->
+    <script src="js/main.js"></script>
+</body>
+</html>

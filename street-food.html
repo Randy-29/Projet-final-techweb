@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Food vs Haute Gastronomie | GastroGlobe</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Personnalisé -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-box {
+            background: var(--color-blanc);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-box h3 {
+            color: var(--color-terracotta);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .comparison-box img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">GastroGlobe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="histoire.html">Histoire</a></li>
+                <li><a href="arts-de-la-table.html">Arts de la Table</a></li>
+                <li><a href="street-food.html">Street Food</a></li>
+                <li><a href="a-propos.html">À Propos</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sidebar Mobile -->
+    <div class="overlay"></div>
+    <div class="sidebar">
+        <span class="close-btn"><i class="fas fa-times"></i></span>
+        <ul class="sidebar-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="histoire.html">Histoire</a></li>
+            <li><a href="arts-de-la-table.html">Arts de la Table</a></li>
+            <li><a href="street-food.html">Street Food</a></li>
+            <li><a href="a-propos.html">À Propos</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1555392856-c6e8d67f002d?q=80&w=1974&auto=format&fit=crop');">
+        <div class="hero-content fade-in">
+            <h1>Contrastes Culinaires</h1>
+            <p>De l'effervescence des marchés de rue au calme feutré des palaces : deux mondes, une même passion pour l'excellence.</p>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="container">
+        <div class="section-title fade-in">
+            <h2>Deux Visages de la Cuisine</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="comparison-container">
+            <!-- Street Food -->
+            <div class="comparison-box fade-in">
+                <img src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?q=80&w=2070&auto=format&fit=crop" alt="Street Food">
+                <h3>Street Food</h3>
+                <p>Authentique, rapide et populaire. La street food est le cœur battant des villes. C'est une cuisine de l'immédiateté, souvent transmise de génération en génération, offrant des saveurs explosives à prix abordable.</p>
+                <ul style="margin-top: 1rem; list-style: disc; padding-left: 1.5rem;">
+                    <li>Accessibilité maximale</li>
+                    <li>Saveurs locales brutes</li>
+                    <li>Expérience sociale vivante</li>
+                    <li>Rapidité de service</li>
+                </ul>
+            </div>
+
+            <!-- Haute Gastronomie -->
+            <div class="comparison-box fade-in">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop" alt="Haute Gastronomie">
+                <h3>Haute Gastronomie</h3>
+                <p>Précision, luxe et innovation. Ici, chaque assiette est une œuvre d'art. Les chefs utilisent des ingrédients rares et des techniques complexes pour créer une expérience sensorielle hors du commun.</p>
+                <ul style="margin-top: 1rem; list-style: disc; padding-left: 1.5rem;">
+                    <li>Ingrédients d'exception</li>
+                    <li>Techniques d'avant-garde</li>
+                    <li>Service haut de gamme</li>
+                    <li>Accords mets et vins</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2023 GastroGlobe - Projet Éducatif Culinaire</p>
+        </div>
+    </footer>
+
+    <!-- JS Personnalisé -->
+    <script src="js/main.js"></script>
+</body>
+</html>
