@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recettes du Monde - GastroGlobe</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .filter-section {
+            padding: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--color-terracotta);
+            background: none;
+            color: var(--color-terracotta);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--color-terracotta);
+            color: white;
+        }
+        .search-box {
+            position: relative;
+            min-width: 250px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-terracotta);
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+        .recipe-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .recipe-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .recipe-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .recipe-info {
+            padding: 1.5rem;
+        }
+        .recipe-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .difficulty-badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: white;
+            font-weight: bold;
+        }
+        .diff-facile { background-color: var(--color-sauge); }
+        .diff-moyen { background-color: #f39c12; }
+        .diff-difficile { background-color: var(--color-terracotta); }
+
+        /* Modal Styles */
+        .modal-recipe-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        .modal-recipe-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .modal-recipe-main h2 { font-size: 2.5rem; color: var(--color-terracotta); }
+        .modal-body { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        .ingredients h4, .steps h4 { margin-bottom: 1rem; border-bottom: 2px solid var(--color-sauge); padding-bottom: 5px; }
+        .ingredients ul li { margin-bottom: 5px; padding-left: 15px; position: relative; }
+        .ingredients ul li::before { content: '•'; position: absolute; left: 0; color: var(--color-terracotta); }
+        .steps ol { padding-left: 20px; }
+        .steps ol li { margin-bottom: 15px; }
+        .chef-tip {
+            margin-top: 2rem;
+            background-color: var(--color-creme);
+            padding: 1rem;
+            border-left: 5px solid var(--color-terracotta);
+            color: var(--color-marine);
+            font-style: italic;
+        }
+        .modal-footer {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .like-btn {
+            background: none;
+            border: 2px solid var(--color-terracotta);
+            color: var(--color-terracotta);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .like-btn.liked {
+            background-color: var(--color-terracotta);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .modal-recipe-header { flex-direction: column; }
+            .modal-recipe-img { width: 100%; height: 200px; }
+            .modal-body { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 512 512">
+                    <path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.7-213.7l-1.1-2.3c-1.7-3.6-5.2-5.9-9.2-5.9h-44.7c-4 0-7.5 2.3-9.2 5.9l-1.1 2.3c-1.7 3.6-5.2 5.9-9.2 5.9h-44.7c-4 0-7.5-2.3-9.2-5.9l-1.1-2.3c-1.7-3.6-5.2-5.9-9.2-5.9h-44.7c-4 0-7.5 2.3-9.2 5.9l-1.1 2.3c-1.7 3.6-5.2 5.9-9.2 5.9H64v32h14.3c4 0 7.5 2.3 9.2 5.9l1.1 2.3c1.7 3.6 5.2 5.9 9.2 5.9h44.7c4 0 7.5-2.3 9.2-5.9l1.1-2.3c1.7-3.6 5.2-5.9 9.2-5.9h44.7c4 0 7.5 2.3 9.2 5.9l1.1 2.3c1.7 3.6 5.2 5.9 9.2 5.9h44.7c4 0 7.5-2.3 9.2-5.9l1.1-2.3c1.7-3.6 5.2-5.9 9.2-5.9H448v-32h-14.3c-4 0-7.5-2.3-9.2-5.9l-1.1-2.3c-1.7-3.6-5.2-5.9-9.2-5.9h-44.7c-4 0-7.5 2.3-9.2 5.9z"/>
+                </svg>
+                <span class="logo-text">GastroGlobe</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="recettes.html">Recettes</a></li>
+                    <li><a href="histoire.html">Histoire</a></li>
+                    <li><a href="techniques.html">Techniques</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-tools">
+                <button id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="hamburger" title="Menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">Recettes du Monde</h1>
+
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-continent="Tous">Tous</button>
+                <button class="filter-btn" data-continent="Asie">Asie</button>
+                <button class="filter-btn" data-continent="Europe">Europe</button>
+                <button class="filter-btn" data-continent="Afrique">Afrique</button>
+                <button class="filter-btn" data-continent="Amériques">Amériques</button>
+                <button class="filter-btn" data-continent="Moyen-Orient">Moyen-Orient</button>
+                <button class="filter-btn" data-continent="Océanie">Océanie</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="recipe-search" placeholder="Rechercher un plat ou un pays...">
+                <i class="fas fa-search"></i>
+            </div>
+        </section>
+
+        <div id="recipes-container" class="recipes-grid">
+            <!-- Dynamically populated -->
+        </div>
+    </main>
+
+    <!-- Recipe Modal -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-content-body">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GastroGlobe</h3>
+                    <p>Votre guide encyclopédique de la gastronomie mondiale. Découvrez, cuisinez, partagez.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="recettes.html">Recettes</a></li>
+                        <li><a href="histoire.html">Histoire</a></li>
+                        <li><a href="techniques.html">Techniques</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Recevez nos découvertes culinaires chaque semaine.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Votre email" required>
+                        <button type="submit" class="btn">OK</button>
+                    </form>
+                </div>
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GastroGlobe. Tous droits réservés. Passion pour la cuisine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/recipes-data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/recettes.js"></script>
+</body>
+</html>

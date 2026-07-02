@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histoire & Culture - GastroGlobe</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 2rem 0;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--color-sauge);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: var(--bg-color);
+            border: 4px solid var(--color-terracotta);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -16px; }
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--card-bg);
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .timeline-content h3 { color: var(--color-terracotta); margin-bottom: 5px; }
+        .timeline-content .date { font-weight: bold; color: var(--color-sauge); display: block; margin-bottom: 10px; }
+
+        /* Articles Styles */
+        .origins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 4rem 0;
+        }
+        .origin-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .origin-card h3 { color: var(--color-terracotta); margin-bottom: 1rem; border-bottom: 2px solid var(--color-creme); padding-bottom: 10px; }
+        .origin-card p { font-size: 0.95rem; }
+
+        /* Map Styles */
+        .map-section { text-align: center; margin: 4rem 0; }
+        .svg-map-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .continent-path {
+            fill: var(--color-sauge);
+            stroke: var(--bg-color);
+            stroke-width: 1;
+            transition: fill 0.3s ease;
+            cursor: pointer;
+        }
+        .continent-path:hover {
+            fill: var(--color-terracotta);
+        }
+        .map-tooltip {
+            position: absolute;
+            background: var(--color-marine);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            display: none;
+            z-index: 100;
+            max-width: 200px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 18px; }
+            .right { left: 0%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 512 512">
+                    <path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.5 0-200-89.5-200-200S145.5 56 256 56s200 89.5 200 200-89.5 200-200 200zm61.7-213.7l-1.1-2.3c-1.7-3.6-5.2-5.9-9.2-5.9h-44.7c-4 0-7.5 2.3-9.2 5.9l-1.1 2.3c-1.7 3.6-5.2-5.9-9.2 5.9h-44.7c-4 0-7.5-2.3-9.2-5.9l-1.1-2.3c-1.7-3.6-5.2-5.9-9.2-5.9h-44.7c-4 0-7.5 2.3-9.2 5.9l-1.1 2.3c-1.7 3.6-5.2-5.9-9.2 5.9H64v32h14.3c4 0 7.5 2.3 9.2 5.9l1.1 2.3c1.7 3.6 5.2 5.9 9.2 5.9h44.7c4 0 7.5-2.3 9.2-5.9l1.1-2.3c1.7-3.6 5.2-5.9 9.2-5.9h44.7c4 0 7.5 2.3 9.2 5.9l1.1 2.3c1.7 3.6 5.2 5.9 9.2 5.9h44.7c4 0 7.5-2.3 9.2-5.9l1.1-2.3c1.7-3.6 5.2-5.9 9.2-5.9H448v-32h-14.3c-4 0-7.5-2.3-9.2-5.9l-1.1-2.3c-1.7-3.6-5.2-5.9-9.2-5.9h-44.7c-4 0-7.5 2.3-9.2 5.9z"/>
+                </svg>
+                <span class="logo-text">GastroGlobe</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="recettes.html">Recettes</a></li>
+                    <li><a href="histoire.html">Histoire</a></li>
+                    <li><a href="techniques.html">Techniques</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-tools">
+                <button id="theme-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="hamburger" title="Menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">Histoire & Culture Culinaire</h1>
+
+        <section class="map-section">
+            <h2>Exploration Géographique</h2>
+            <p>Survolez les continents pour découvrir leurs spécificités.</p>
+            <div class="svg-map-container">
+                <svg viewBox="0 0 800 400" id="world-map">
+                    <!-- Simplified World Map SVG -->
+                    <path id="Asie" class="continent-path" d="M500,50 L750,50 L780,250 L550,300 L450,200 Z" />
+                    <path id="Europe" class="continent-path" d="M400,50 L500,50 L500,150 L400,150 Z" />
+                    <path id="Afrique" class="continent-path" d="M400,150 L550,150 L550,350 L450,380 L380,300 Z" />
+                    <path id="Amériques" class="continent-path" d="M50,50 L350,50 L350,200 L250,380 L100,380 L50,250 Z" />
+                    <path id="Océanie" class="continent-path" d="M650,280 L780,280 L780,380 L650,380 Z" />
+                    <path id="Moyen-Orient" class="continent-path" d="M450,120 L550,120 L550,200 L450,200 Z" />
+                </svg>
+                <div id="map-tooltip" class="map-tooltip"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">L'Évolution de la Gastronomie</h2>
+            <div class="timeline">
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content">
+                        <span class="date">Préhistoire</span>
+                        <h3>Domestication du blé et du riz</h3>
+                        <p>Les premières cultures sédentaires posent les bases de l'alimentation mondiale.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-content">
+                        <span class="date">Antiquité</span>
+                        <h3>Les Routes des Épices</h3>
+                        <p>Le commerce entre l'Orient et l'Occident introduit le poivre, la cannelle et la soie.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content">
+                        <span class="date">1492</span>
+                        <h3>L'Échange Colombien</h3>
+                        <p>Découverte du Nouveau Monde : la tomate, la pomme de terre et le piment arrivent en Europe.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-content">
+                        <span class="date">19e Siècle</span>
+                        <h3>Révolution Industrielle</h3>
+                        <p>Invention de la conserve et du froid industriel, révolutionnant le transport des aliments.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content">
+                        <span class="date">20e Siècle</span>
+                        <h3>Mondialisation Culinaire</h3>
+                        <p>Essor de la restauration rapide et fusion des cuisines du monde entier.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-content">
+                        <span class="date">Aujourd'hui</span>
+                        <h3>Gastronomie Moléculaire</h3>
+                        <p>La science s'invite en cuisine pour explorer de nouvelles textures et saveurs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Origines des Plats Emblématiques</h2>
+            <div class="origins-grid">
+                <div class="origin-card fade-in">
+                    <h3>La Pizza</h3>
+                    <p>Née à Naples au 18e siècle comme plat populaire, elle gagne ses lettres de noblesse avec la Margherita en 1889, aux couleurs du drapeau italien.</p>
+                </div>
+                <div class="origin-card fade-in">
+                    <h3>Le Sushi</h3>
+                    <p>À l'origine une méthode de conservation du poisson dans le riz fermenté, il devient au 19e siècle à Edo (Tokyo) le 'fast food' élégant que nous connaissons.</p>
+                </div>
+                <div class="origin-card fade-in">
+                    <h3>Le Couscous</h3>
+                    <p>Plat berbère ancestral du Maghreb, il est le symbole du partage. Sa préparation à la vapeur de semoule de blé dur est un savoir-faire millénaire.</p>
+                </div>
+                <div class="origin-card fade-in">
+                    <h3>Le Curry</h3>
+                    <p>Terme popularisé par les colons britanniques pour désigner une variété infinie de plats indiens épicés (masalas). Une véritable fusion historique.</p>
+                </div>
+                <div class="origin-card fade-in">
+                    <h3>Le Tacos</h3>
+                    <p>Héritage des cultures précolombiennes, le nom proviendrait des mines d'argent mexicaines du 18e siècle, où 'taco' désignait les charges explosives enveloppées de papier.</p>
+                </div>
+                <div class="origin-card fade-in">
+                    <h3>Le Croissant</h3>
+                    <p>Bien que symbole français, il descend du 'Kipferl' autrichien. C'est l'importation de la 'boulangerie viennoise' à Paris qui l'a popularisé au 19e siècle.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GastroGlobe</h3>
+                    <p>Votre guide encyclopédique de la gastronomie mondiale. Découvrez, cuisinez, partagez.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="recettes.html">Recettes</a></li>
+                        <li><a href="histoire.html">Histoire</a></li>
+                        <li><a href="techniques.html">Techniques</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Recevez nos découvertes culinaires chaque semaine.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Votre email" required>
+                        <button type="submit" class="btn">OK</button>
+                    </form>
+                </div>
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GastroGlobe. Tous droits réservés. Passion pour la cuisine.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/histoire.js"></script>
+</body>
+</html>
